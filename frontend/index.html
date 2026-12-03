@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4f6f7" />
+    <title>企政通 · 电商运营管理</title>
+    <link rel="stylesheet" href="/app.css" />
+  </head>
+  <body>
+    <div id="login" class="login-screen">
+      <div class="login-brand">
+        <span class="brand-mark">Q</span>
+        <div>
+          <strong>企政通</strong><small>智能电商数字化运营管理软件</small>
+        </div>
+      </div>
+      <form id="login-form" class="login-form">
+        <div class="eyebrow">OPERATIONS CONSOLE</div>
+        <h1>登录运营工作台</h1>
+        <label
+          >账号<input
+            name="username"
+            value="admin"
+            autocomplete="username"
+            required
+        /></label>
+        <label
+          >密码<input
+            name="password"
+            type="password"
+            value="123456"
+            autocomplete="current-password"
+            required
+        /></label>
+        <button class="button primary wide" type="submit">进入系统</button>
+        <p class="login-error" id="login-error"></p>
+      </form>
+      <div class="login-footer">本地演示环境 · 业务数据保存在当前设备</div>
+    </div>
+    <div id="app" class="app-shell hidden">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="brand-mark">Q</span>
+          <div><strong>企政通</strong><small>电商运营中台</small></div>
+        </div>
+        <div class="workspace-switch">
+          <span class="switch-label">当前工作空间</span
+          ><strong>数字商务运营中心</strong><span class="switch-dot"></span>
+        </div>
+        <nav id="navigation" aria-label="主导航">
+          <div class="nav-caption">工作台</div>
+          <button class="nav-item active" data-page="dashboard">
+            <span class="nav-icon">⌂</span>运营总览
+          </button>
+          <button class="nav-item" data-page="tasks">
+            <span class="nav-icon">▤</span>任务看板<span
+              class="nav-count"
+              id="task-count"
+            ></span>
+          </button>
+          <div class="nav-caption">业务管理</div>
+          <button class="nav-item" data-page="products">
+            <span class="nav-icon">◇</span>商品管理
+          </button>
+          <button class="nav-item" data-page="inventory">
+            <span class="nav-icon">▦</span>库存管理
+          </button>
+          <button class="nav-item" data-page="orders">
+            <span class="nav-icon">▣</span>订单中心
+          </button>
+          <button class="nav-item" data-page="tickets">
+            <span class="nav-icon">◷</span>售后工单
+          </button>
+          <button class="nav-item" data-page="reviews">
+            <span class="nav-icon">☆</span>评论分析
+          </button>
+          <button class="nav-item" data-page="competitors">
+            <span class="nav-icon">⌁</span>竞品监控
+          </button>
+          <button class="nav-item" data-page="campaigns">
+            <span class="nav-icon">◈</span>营销活动
+          </button>
+          <div class="nav-caption">运营工具</div>
+          <button class="nav-item" data-page="templates">
+            <span class="nav-icon">▧</span>回复模板
+          </button>
+          <button class="nav-item" data-page="reports">
+            <span class="nav-icon">▥</span>数据报表
+          </button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="connection"><span></span>本地服务正常</div>
+          <button id="logout" class="profile">
+            <span class="avatar">管</span
+            ><span
+              ><strong id="user-name">系统管理员</strong
+              ><small>运营管理权限</small></span
+            ><span class="profile-menu">···</span>
+          </button>
+        </div>
+      </aside>
+      <main class="main-area">
+        <header class="topbar">
+          <div class="breadcrumbs">
+            <span>企政通运营中台</span><span class="crumb-sep">/</span
+            ><strong id="page-crumb">运营总览</strong>
+          </div>
+          <div class="top-actions">
+            <label class="shop-filter"
+              ><span>店铺</span
+              ><select id="shop-filter">
+                <option value="">全部店铺</option>
+              </select></label
+            ><button
+              class="icon-button"
+              id="alerts-button"
+              title="查看运营提醒"
+              aria-label="查看运营提醒"
+            >
+              ♧<i></i></button
+            ><span class="top-date" id="top-date"></span
+            ><span class="avatar small">管</span>
+          </div>
+        </header>
+        <section class="page-container" id="page-content"></section>
+      </main>
+    </div>
+    <div id="toast" class="toast" role="status"></div>
+    <div id="modal" class="modal-backdrop hidden">
+      <div class="modal" role="dialog" aria-modal="true">
+        <div class="modal-head">
+          <h2 id="modal-title"></h2>
+          <button class="icon-button close-modal" aria-label="关闭">×</button>
+        </div>
+        <div id="modal-body"></div>
+      </div>
+    </div>
+    <script src="/app.js"></script>
+  </body>
+</html>
