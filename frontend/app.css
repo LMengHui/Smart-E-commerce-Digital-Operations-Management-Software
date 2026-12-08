@@ -67,6 +67,9 @@ nav { overflow: auto; flex: 1; }
 .filter-spacer { flex: 1; }
 .surface { background: #fff; border: 1px solid #e8eeeb; border-radius: 6px; box-shadow: var(--shadow); }
 .table-wrap { overflow: auto; }
+.table-wrap.paginated-table { display: flex; flex-direction: column; min-height: 560px; }
+.paginated-table > .data-table { flex: none; }
+.paginated-table > .pagination { margin-top: auto; flex: none; }
 .data-table { width: 100%; border-collapse: collapse; min-width: 720px; }
 .data-table th { height: 38px; background: #f8faf9; color: #8c9691; font-size: 10px; font-weight: 500; text-align: left; padding: 0 13px; border-bottom: 1px solid #edf0ee; white-space: nowrap; }
 .data-table td { height: 47px; padding: 7px 13px; border-bottom: 1px solid #f0f3f1; color: #44504a; font-size: 11px; white-space: nowrap; }

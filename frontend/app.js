@@ -101,7 +101,9 @@ const searchRow = (placeholder, filters = "", actions = "") =>
 const pagination = (data) =>
   `<div class="pagination"><span>共 ${number(data.total)} 条记录</span><div class="page-buttons"><button data-page="${Math.max(1, data.page - 1)}">‹</button><button class="current">${data.page}</button><button data-page="${data.page + 1}" ${data.page * data.size >= data.total ? "disabled" : ""}>›</button></div></div>`;
 const wrapTable = (heads, rows, data) =>
-  table(heads, rows).replace("</table></div>", `</table>${pagination(data)}</div>`);
+  table(heads, rows)
+    .replace('class="surface table-wrap"', 'class="surface table-wrap paginated-table"')
+    .replace("</table></div>", `</table>${pagination(data)}</div>`);
 const optionList = (items, value, label) =>
   items
     .map(
